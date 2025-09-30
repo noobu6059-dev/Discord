@@ -1,0 +1,14 @@
+import discord
+
+intents = discord.Intents.default()
+intents.message_content = True
+intents.members = True
+intents.presences = True
+
+client = discord.Client(intents=intents)
+
+@client.event
+async def on_ready():
+    print(f'Bot đã đăng nhập với {client.user}')
+
+client.run("TOKEN_BOT")
